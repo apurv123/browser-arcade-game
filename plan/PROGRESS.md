@@ -1,0 +1,13 @@
+- Status: all 12 milestones (M1 to M12) are done and the game is complete, so there is nothing left on the to-do list.
+- M1: The tirri, its driving controls, and the following camera work.
+- M2: The full city map, roundabout, barricades, and bounce-off collisions work.
+- M3: The round mini-map, passenger pickups, drop-off beacons, and fare scoring work.
+- M4: Civilian traffic, scraping combos, sparks, and head-on slams work.
+- M5: Rival tirris, left and right kicks, spin-outs, and fare stealing work.
+- M6: The Green Leaf speed boost, wobble, brighter look, and camera sway work.
+- M7: Police vans chase and capture you, freezing the game under the CHAL THANE stamp, and restarting resets everything.
+- M8: The four sound effects, four shifts, endless heat levels, settings, touch controls, start menu, and pause screen all work.
+- M9: The accessibility fixes, focus trap, touch sizing, mobile layout, and smooth frame rate are in place.
+- M10: Random drop-offs, roaming police, exploding cars, ejected passengers, walking pedestrians, and safe crowd limits are in place.
+- M11: The Tirri Madness name, red theme, solid buildings (crash without points), and new saved-score keys are in place.
+- M12: The one-click fullscreen launcher, its fallback servers, automatic server cleanup on close, and the QUIT TO MENU / MAIN MENU buttons are in place and tested.

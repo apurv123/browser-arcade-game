@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#12181c">
+  <meta name="description" content="Tirri Madness — a zero-build browser arcade game. Scrape traffic, kick rival tirris, grab Green Leaf and dodge PCR vans.">
+  <title>Tirri Madness</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23d61f32'/%3E%3Crect x='14' y='24' width='36' height='20' rx='6' fill='%23ffd166'/%3E%3Ccircle cx='19' cy='46' r='5' fill='%23111'/%3E%3Ccircle cx='45' cy='46' r='5' fill='%23111'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-state="MENU">
+  <main id="game-root">
+  <canvas id="game" aria-label="Tirri Madness game canvas"></canvas>
+
+  <div id="hud" class="hud">
+    <section class="score-panel" aria-label="Score and shift">
+      <div class="score-line">
+        <span class="hud-eyebrow">SCORE</span>
+        <strong id="score-value" class="score-value">0</strong>
+      </div>
+
+      <div class="combo-line" id="combo-row">
+        <span class="combo-badge" id="combo-value">x1</span>
+        <span class="combo-caption">SCRAPE</span>
+        <span class="combo-track" aria-hidden="true"><i id="combo-fill" class="combo-fill"></i></span>
+      </div>
+
+      <div class="shift-line">
+        <span id="shift-name" class="shift-name">SHIFT 1/4 · MORNING MIST</span>
+        <span id="shift-progress-label" class="shift-progress-label">0 / 1,500</span>
+      </div>
+      <div class="shift-track" role="progressbar" aria-label="Shift progress" aria-valuemin="0" aria-valuemax="100">
+        <i id="shift-fill" class="shift-fill"></i>
+      </div>
+
+      <div class="leaf-meter" id="leaf-meter" aria-hidden="true">
+        <div class="leaf-meter-head">
+          <span class="leaf-kicker">🍃 GREEN LEAF HIGH</span>
+          <span id="leaf-time" class="leaf-time">7.0s</span>
+        </div>
+        <span class="leaf-track"><i id="leaf-fill" class="leaf-fill"></i></span>
+      </div>
+    </section>
+
+    <section class="ride-card" id="ride-card" aria-live="polite">
+      <span class="ride-dot" aria-hidden="true"></span>
+      <div class="ride-copy">
+        <div class="ride-title" id="ride-title">LOOKING FOR A FARE</div>
+        <div class="ride-sub" id="ride-sub">Yellow rings mark passengers at the curb</div>
+      </div>
+    </section>
+
+    <section class="minimap-panel" aria-label="City minimap">
+      <div class="minimap-frame">
+        <canvas id="minimap" width="280" height="280" aria-label="Circular minimap showing the player, passengers, drop-off beacon and police"></canvas>
+      </div>
+      <span class="minimap-caption">CITY MAP</span>
+    </section>
+
+    <div class="hud-tools" aria-label="Game controls">
+      <button id="btn-pause" class="icon-btn" type="button" aria-label="Pause game" title="Pause (Esc)">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.2"/><rect x="14" y="5" width="4" height="14" rx="1.2"/></svg>
+      </button>
+      <button id="btn-settings" class="icon-btn" type="button" aria-label="Open settings" title="Settings">
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.8v2.6M12 18.6v2.6M2.8 12h2.6M18.6 12h2.6M5.5 5.5l1.9 1.9M16.6 16.6l1.9 1.9M18.5 5.5l-1.9 1.9M7.4 16.6l-1.9 1.9"/></svg>
+      </button>
+    </div>
+
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <div id="shift-banner" class="shift-banner" aria-live="assertive">
+      <div id="shift-banner-kicker" class="shift-banner-kicker">SHIFT UP</div>
+      <div id="shift-banner-title" class="shift-banner-title">OFFICE RUSH</div>
+      <div id="shift-banner-sub" class="shift-banner-sub">14 cars · 4 rivals · 2 PCR vans</div>
+    </div>
+  </div>
+
+  <div id="touch-controls" class="touch-controls" aria-label="Touch driving controls">
+    <div class="touch-cluster touch-steer">
+      <button class="touch-btn" type="button" data-action="left" aria-label="Steer left">
+        <span aria-hidden="true">◀</span>
+      </button>
+      <button class="touch-btn" type="button" data-action="right" aria-label="Steer right">
+        <span aria-hidden="true">▶</span>
+      </button>
+    </div>
+    <div class="touch-cluster touch-pedals">
+      <button class="touch-btn touch-small touch-kick-left" type="button" data-action="kickLeft" aria-label="Kick left">
+        <span aria-hidden="true">Q</span>
+      </button>
+      <button class="touch-btn touch-small touch-horn" type="button" data-action="horn" aria-label="Horn">
+        <span aria-hidden="true">H</span>
+      </button>
+      <button class="touch-btn touch-small touch-kick-right" type="button" data-action="kickRight" aria-label="Kick right">
+        <span aria-hidden="true">E</span>
+      </button>
+      <button class="touch-btn touch-brake" type="button" data-action="backward" aria-label="Brake or reverse">
+        <span aria-hidden="true">▼</span>
+      </button>
+      <button class="touch-btn touch-gas" type="button" data-action="forward" aria-label="Accelerate">
+        <span aria-hidden="true">▲</span>
+      </button>
+    </div>
+  </div>
+
+  <div id="start-screen" class="overlay start-screen" role="dialog" aria-modal="true" aria-labelledby="start-title">
+    <div class="menu-card">
+      <h1 id="start-title" class="menu-title">
+        <span class="title-tirri">TIRRI</span>
+        <span class="title-madness">MADNESS</span>
+      </h1>
+      <p class="menu-tagline">One Tirri, Zero Permits, Get the highest score!!</p>
+
+      <div class="menu-actions">
+        <button id="btn-start" class="btn btn-primary btn-start" type="button">
+          START ENGINE <span class="btn-key">ENTER</span>
+        </button>
+        <button id="btn-menu-settings" class="btn btn-ghost" type="button">SETTINGS</button>
+      </div>
+
+      <div class="menu-features" aria-label="How to play">
+        <div class="feature-card">
+          <span class="feature-tag">SCRAPE</span>
+          <strong>Scratch &amp; Scrap</strong>
+          <span>Rub traffic to build a x5 combo. Head-on hits and walls break it.</span>
+        </div>
+        <div class="feature-card">
+          <span class="feature-tag">KICK</span>
+          <strong>Q / E Tirri Kick</strong>
+          <span>Boot rivals sideways, pocket +150 and steal their passenger.</span>
+        </div>
+        <div class="feature-card">
+          <span class="feature-tag">SURVIVE</span>
+          <strong>Fares, Leaves &amp; PCR</strong>
+          <span>Drop fares for big points. Buildings are solid; PCR contact means CHAL THANE.</span>
+        </div>
+      </div>
+
+      <div class="menu-bestline">
+        <span>BEST SCORE</span>
+        <strong id="menu-best">0</strong>
+      </div>
+      <p class="menu-hint">
+        <kbd>WASD</kbd> / arrows drive · <kbd>Q</kbd> <kbd>E</kbd> kick · <kbd>H</kbd> horn ·
+        <kbd>Esc</kbd> pause · <kbd>M</kbd> mute
+      </p>
+    </div>
+  </div>
+
+  <div id="pause-screen" class="overlay pause-screen" role="dialog" aria-modal="true" aria-labelledby="pause-title" hidden>
+    <div class="pause-card">
+      <div class="menu-kicker">ENGINE IDLING · THE CITY CAN WAIT</div>
+      <h2 id="pause-title" class="overlay-title">PAUSED</h2>
+      <p class="overlay-sub" id="pause-sub">Take a chai break. Your shift is safe.</p>
+      <div class="pause-actions">
+        <button id="btn-resume" class="btn btn-primary" type="button">RESUME <span class="btn-key">ESC</span></button>
+        <button id="btn-pause-restart" class="btn" type="button">RESTART RUN</button>
+        <button id="btn-pause-settings" class="btn btn-ghost" type="button">SETTINGS</button>
+        <button id="btn-pause-menu" class="btn btn-ghost btn-quit" type="button">QUIT TO MENU</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="game-over" class="overlay game-over" role="dialog" aria-modal="true" aria-label="Game over — Chal Thane" hidden>
+    <div class="gameover-inner">
+      <div class="chal-stamp" role="img" aria-label="Chal Thane — official tirri challan">
+        <div class="stamp-top">CITY POLICE · PCR</div>
+        <div class="stamp-main">CHAL THANE</div>
+        <div class="stamp-sub">OFFICIAL TIRRI CHALLAN</div>
+        <div class="stamp-stats">
+          <div class="stamp-stat">
+            <span>FINAL SCORE</span>
+            <strong id="final-score">0</strong>
+          </div>
+          <div class="stamp-stat">
+            <span>SHIFT REACHED</span>
+            <strong id="final-shift">1</strong>
+          </div>
+        </div>
+        <div class="stamp-case">CASE NO. <span id="final-case">PCR-0000</span></div>
+      </div>
+
+      <div class="gameover-best" id="final-best-row">
+        <span id="final-best-label">BEST SCORE</span>
+        <strong id="final-best">0</strong>
+      </div>
+
+      <div class="gameover-actions">
+        <button id="btn-restart" class="btn btn-primary btn-restart" type="button">
+          PLAY AGAIN <span aria-hidden="true">↻</span>
+        </button>
+        <button id="btn-gameover-menu" class="btn btn-ghost btn-gameover-menu" type="button">MAIN MENU</button>
+      </div>
+      <p class="gameover-hint">or press <kbd>R</kbd> to race again</p>
+    </div>
+  </div>
+
+  <div id="settings-panel" class="overlay settings-overlay" role="dialog" aria-modal="true" aria-labelledby="settings-title" hidden>
+    <div class="settings-card">
+      <div class="settings-head">
+        <div>
+          <div class="menu-kicker">GARAGE CONSOLE</div>
+          <h2 id="settings-title" class="overlay-title">SETTINGS</h2>
+        </div>
+        <button id="btn-close-settings" class="icon-btn" type="button" aria-label="Close settings" title="Close (Esc)">
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg>
+        </button>
+      </div>
+
+      <div class="settings-list">
+        <button class="setting-row" id="setting-audio" type="button" role="switch" aria-checked="true" aria-labelledby="setting-audio-name" aria-describedby="setting-audio-desc" data-setting="audio">
+          <span class="setting-copy">
+            <span class="setting-name" id="setting-audio-name">Audio</span>
+            <span class="setting-desc" id="setting-audio-desc">Horn, kick, scratch, siren and cue sounds.</span>
+          </span>
+          <span class="switch" aria-hidden="true"><i></i></span>
+        </button>
+
+        <button class="setting-row" id="setting-potato" type="button" role="switch" aria-checked="false" aria-labelledby="setting-potato-name" aria-describedby="setting-potato-desc" data-setting="potato">
+          <span class="setting-copy">
+            <span class="setting-name" id="setting-potato-name">Potato Mode</span>
+            <span class="setting-desc" id="setting-potato-desc">Lower render resolution and skip glows, blur and gradients for slow PCs.</span>
+          </span>
+          <span class="switch" aria-hidden="true"><i></i></span>
+        </button>
+
+        <button class="setting-row" id="setting-reduced-motion" type="button" role="switch" aria-checked="false" aria-labelledby="setting-reduced-motion-name" aria-describedby="setting-reduced-motion-desc" data-setting="reducedMotion">
+          <span class="setting-copy">
+            <span class="setting-name" id="setting-reduced-motion-name">Reduced Motion</span>
+            <span class="setting-desc" id="setting-reduced-motion-desc">Turns off Green Leaf camera sway, screen shake and decorative CSS animation.</span>
+          </span>
+          <span class="switch" aria-hidden="true"><i></i></span>
+        </button>
+      </div>
+
+      <p class="settings-note">Changes apply instantly and are saved on this device. Press <kbd>M</kbd> during a run to mute.</p>
+    </div>
+  </div>
+  </main>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
