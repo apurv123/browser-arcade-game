@@ -13,7 +13,7 @@ const BT = BARRICADE.thickness;
 const BL = BARRICADE.length;
 const BM = BARRICADE.margin;
 
-/** DMRC construction barricades sealing the four road exits. */
+/** DMARC construction barricades sealing the four road exits. */
 export const BARRICADES = [
   { id: 'north', edge: 'N', horizontal: true, x: CENTER.x - BL / 2, y: BM, w: BL, h: BT },
   { id: 'south', edge: 'S', horizontal: true, x: CENTER.x - BL / 2, y: WORLD.height - BM - BT, w: BL, h: BT },
@@ -163,7 +163,7 @@ function buildDropoffSpots() {
     id: `d${spots.length}`, x: Math.round(x), y: Math.round(y), kind,
   });
 
-  // Cardinal road curbs (north-south and east-west), avoiding the two ring roads.
+  // Cardinal road curbs (north-south and east-west), avoiding the two rang roads.
   const along = [130, 190, 470, 560, 670, 768, 1648, 1738, 1840, 1930, 2226, 2280];
   for (const v of along) {
     add(cx - curb, v, 'road');
@@ -508,9 +508,9 @@ const GRID_START = 64;
 const GRID_COUNT = 15;
 
 const SHOP_SIGNS = [
-  'SHARMA JI CHAI', 'MOMO ADDA', 'UPSC CLASSES', 'PG (BOYS)', 'DMRC SITE OFFICE',
-  'MITHAS', 'CSC CENTRE', 'SCOOTY REPAIR', 'AIIMS PHARMACY', 'METRO PARKING',
-  'TAX WALA', 'CHACHA DA DHABA', 'NEET COACHING', 'SABZI MANDI',
+  'SHARMA JI CHAI', 'MOMO ADDA', 'OOPS-C CLASSES', 'PG (BOYS)', 'DMARC SITE OFFICE',
+  'MEETHAZ', 'CSS CENTRE', 'SCOOTIE REPAIR', 'AIMZ PHARMACY', 'RETRO PARKING',
+  'TAX WALA', 'CHACHA DA DHABA', 'NEAT COACHING', 'SABZI MANDI',
 ];
 
 function mulberry32(seed) {
@@ -1219,7 +1219,7 @@ function paintIsland(ctx, p) {
 
   // Curved label on the lawn.
   drawArcText(
-    ctx, 'AIIMS CIRCLE', cx, cy, 187.5, -Math.PI / 2, 0.103,
+    ctx, 'AIMZ CIRCLE', cx, cy, 187.5, -Math.PI / 2, 0.103,
     '800 15px Bahnschrift, "Arial Narrow", Arial, sans-serif', p.stoneLight,
   );
 
@@ -1289,10 +1289,10 @@ function paintMarkings(ctx, p) {
 
   // Large painted destination labels.
   const font = '800 16px Bahnschrift, "Arial Narrow", Arial, sans-serif';
-  drawPaintedLabel(ctx, 'TO INA MARKET / DILLI HAAT', cx, 582, -Math.PI / 2, font, p.paintText, p.road);
-  drawPaintedLabel(ctx, 'TO GREEN PARK / HAUZ KHAS', cx, 1810, Math.PI / 2, font, p.paintText, p.road);
-  drawPaintedLabel(ctx, 'RING ROAD: LAJPAT NAGAR / MOOLCHAND', 1842, cy, 0, font, p.paintText, p.road);
-  drawPaintedLabel(ctx, 'RING ROAD: SAFDARJUNG / DHAULA KUAN', 570, cy, 0, font, p.paintText, p.road);
+  drawPaintedLabel(ctx, 'TO EENA MARKET / DILLY HAAT', cx, 582, -Math.PI / 2, font, p.paintText, p.road);
+  drawPaintedLabel(ctx, 'TO GREEN PERK / HOWZ KHAS', cx, 1810, Math.PI / 2, font, p.paintText, p.road);
+  drawPaintedLabel(ctx, 'RANG ROAD: LAPTOP NAGAR / MOONCHAND', 1842, cy, 0, font, p.paintText, p.road);
+  drawPaintedLabel(ctx, 'RANG ROAD: SAFDARJUNK / DHAULA KAUN', 570, cy, 0, font, p.paintText, p.road);
 
   // Small labels along the outer service loop.
   const loopFont = '800 12px Bahnschrift, "Arial Narrow", Arial, sans-serif';
@@ -1302,7 +1302,7 @@ function paintMarkings(ctx, p) {
     const y = cy + Math.sin(a) * OUTER_LOOP.radius;
     let rot = a + Math.PI / 2;
     if (Math.cos(rot) < 0) rot += Math.PI;
-    drawPaintedLabel(ctx, 'RING ROAD SERVICE LOOP', x, y, rot, loopFont, p.paintText);
+    drawPaintedLabel(ctx, 'RANG ROAD SERVICE LOOP', x, y, rot, loopFont, p.paintText);
   }
 }
 
@@ -1333,7 +1333,7 @@ function paintWorld(ctx, p) {
 }
 
 // ---------------------------------------------------------------------------
-// Dynamic DMRC barricades (drawn over the baked map so their beacons blink)
+// Dynamic DMARC barricades (drawn over the baked map so their beacons blink)
 // ---------------------------------------------------------------------------
 
 export function drawBarricades(ctx, time = 0, options = {}) {
@@ -1380,7 +1380,7 @@ export function drawBarricades(ctx, time = 0, options = {}) {
       ctx.fill();
     }
 
-    // Blue DMRC end caps.
+    // Blue DMARC end caps.
     ctx.fillStyle = '#15519e';
     ctx.fillRect(-L / 2 - 2, -T / 2, 30, T);
     ctx.fillRect(L / 2 - 28, -T / 2, 30, T);
@@ -1406,7 +1406,7 @@ export function drawBarricades(ctx, time = 0, options = {}) {
     ctx.font = '800 12.5px Bahnschrift, "Arial Narrow", Arial, sans-serif';
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
-    ctx.fillText('WORK IN PROGRESS - DMRC', 0, 0.5);
+    ctx.fillText('WORK IN PROGRESS - DMARC', 0, 0.5);
     ctx.restore();
 
     // Four blinking amber corner beacons.

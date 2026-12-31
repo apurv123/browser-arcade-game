@@ -1,13 +1,13 @@
-- Goal: a zero-build browser arcade game where you drive a red tirri around a make-believe city, scrape traffic and kick rival tirris for points, carry passengers, grab a Green Leaf boost, crash into solid buildings for no points, and avoid police PCR vans that end your run with a frozen "CHAL THANE" stamp.
+- Goal: a zero-build browser arcade game where you drive a red tirri around a make-believe city, scrape traffic and kick rival tirris for points, carry passengers, grab a Green Leaf boost, crash into solid buildings for no points, and avoid police PCR vans that end your run with a frozen "CHAL THANA" stamp.
 - Tech and structure: plain HTML, CSS, and JavaScript with exactly 7 JS files and 4 MP3 sound files in the `tirri-madness` folder, served over a tiny local web server from the one-click Windows launcher (`Play Tirri Madness.cmd`, `Play-TirriMadness.ps1`, and `tools/` helpers), with no bundler or runtime downloads needed to play.
-- Core design: the world is a fixed 2400x2400 city with a roundabout, four wide main roads, an outer ring road, solid buildings, and four road-closed barricades; four shifts change the colors and how busy the streets get before endless play, and settings (Audio, Potato Mode, Reduced Motion) plus your best score are saved in the browser.
+- Core design: the world is a fixed 2400x2400 city with a roundabout, four wide main roads, an outer rang road, solid buildings, and four road-closed barricades; four shifts change the colors and how busy the streets get before endless play, and settings (Audio, Potato Mode, Reduced Motion) plus your best score are saved in the browser.
 - M1: You can drive and steer the little red tirri around while the camera follows smoothly.
-- M2: The city gets its roundabout, four main roads, outer ring road, buildings, and road-closed barricades that bounce you back.
+- M2: The city gets its roundabout, four main roads, outer rang road, buildings, and road-closed barricades that bounce you back.
 - M3: A round mini-map and waiting passengers appear, and you pick people up and drop them at the glowing drop-off spot for points.
 - M4: Civilian cars drive around, scraping them builds a combo for points, and a head-on crash knocks your combo back down.
 - M5: Rival tirris drive around carrying passengers, and you can kick left or right to spin them out and steal their fare.
 - M6: A glowing Green Leaf spawns on the road and gives you a short speed boost with a wobble, brighter colors, and gentle camera sway.
-- M7: White police PCR vans patrol the city, chase you from Shift 3 onward, and touching one freezes the game under a red CHAL THANE stamp.
+- M7: White police PCR vans patrol the city, chase you from Shift 3 onward, and touching one freezes the game under a red CHAL THANA stamp.
 - M8: The four sound effects, four shifts, settings panel, touch controls, pause screen, start menu, and scoring polish are all added.
 - M9: Accessibility, keyboard focus trapping, touch-target sizes, phone layout, and smooth performance are checked and fixed.
 - M10: Drop-offs move around the whole map, police roam everywhere, overheated cars explode, hard crashes throw out your passenger, walkers cross the streets, and caps keep the action from getting too crowded.

@@ -1,4 +1,4 @@
-// HUD, GTA-style circular minimap, shift transitions and overlays.
+// HUD, Tirri-style circular minimap, shift transitions and overlays.
 // Rendering is driven by main.js each frame; this module only touches DOM and
 // the minimap canvas.
 
@@ -471,7 +471,7 @@ export class UI {
     if (this.el.toast) this.el.toast.classList.remove('is-visible');
   }
 
-  /** Reveal the frozen-frame CHAL THANE game-over stamp. */
+  /** Reveal the frozen-frame CHAL THANA game-over stamp. */
   showGameOver({ score = 0, shiftLevel = 1, best = 0, newBest = false } = {}) {
     const el = this.el;
     if (!el.gameOver) return;
@@ -507,7 +507,7 @@ export class UI {
   }
 
   /**
-   * Draw the 140x140 circular GTA-style minimap.
+   * Draw the 140x140 circular Tirri-style minimap.
    * data: { game, player, time }
    */
   renderMinimap(game, player, time = performance.now()) {
@@ -608,7 +608,7 @@ export class UI {
     ctx.stroke();
     ctx.setLineDash([]);
 
-    // DMRC barricade markers at the four sealed exits.
+    // DMARC barricade markers at the four sealed exits.
     ctx.fillStyle = '#ffb703';
     const bw = 5;
     ctx.fillRect(c - bw / 2, 1, bw, 2.4);

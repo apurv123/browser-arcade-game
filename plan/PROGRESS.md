@@ -5,7 +5,7 @@
 - M4: Civilian traffic, scraping combos, sparks, and head-on slams work.
 - M5: Rival tirris, left and right kicks, spin-outs, and fare stealing work.
 - M6: The Green Leaf speed boost, wobble, brighter look, and camera sway work.
-- M7: Police vans chase and capture you, freezing the game under the CHAL THANE stamp, and restarting resets everything.
+- M7: Police vans chase and capture you, freezing the game under the CHAL THANA stamp, and restarting resets everything.
 - M8: The four sound effects, four shifts, endless heat levels, settings, touch controls, start menu, and pause screen all work.
 - M9: The accessibility fixes, focus trap, touch sizing, mobile layout, and smooth frame rate are in place.
 - M10: Random drop-offs, roaming police, exploding cars, ejected passengers, walking pedestrians, and safe crowd limits are in place.

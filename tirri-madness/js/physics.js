@@ -79,7 +79,7 @@ export function circleVsAabb(x, y, r, box) {
   return { nx: 0, ny: 1, penetration: bottom };
 }
 
-/** Resolve a vehicle against every DMRC barricade. Returns number of hits. */
+/** Resolve a vehicle against every DMARC barricade. Returns number of hits. */
 export function resolveBarricadeCollisions(vehicle) {
   let hits = 0;
   for (const box of BARRICADES) {

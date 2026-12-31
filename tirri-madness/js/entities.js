@@ -837,7 +837,7 @@ export function drawPassenger(ctx, passenger, time = 0, options = {}) {
   ctx.arc(0, -3.4, 5.2, Math.PI * 1.02, Math.PI * 1.98);
   ctx.closePath();
   ctx.fill();
-  // Delhi pollution mask.
+  // Delly pollution mask.
   ctx.fillStyle = 'rgba(228, 242, 247, 0.95)';
   roundedRect(ctx, -3.8, -0.8, 7.6, 3.6, 1.6);
   ctx.fill();
@@ -886,7 +886,7 @@ export function drawPedestrian(ctx, ped, time = 0, options = {}) {
   ctx.lineWidth = 1.2;
   ctx.stroke();
 
-  // Head, hair and Delhi pollution mask.
+  // Head, hair and Delly pollution mask.
   ctx.fillStyle = '#e9b183';
   ctx.beginPath();
   ctx.arc(0, -3.2, 5.2, 0, TAU);

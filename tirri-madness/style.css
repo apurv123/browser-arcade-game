@@ -359,7 +359,7 @@ body.is-high #game { filter: saturate(1.6); }
 }
 
 /* --------------------------------------------------------------------------
-   GTA-style minimap
+   Tirri-style minimap
    -------------------------------------------------------------------------- */
 
 .minimap-panel {
@@ -471,7 +471,7 @@ body.is-high #game { filter: saturate(1.6); }
 }
 
 /* --------------------------------------------------------------------------
-   Overlays, buttons, Game Over / CHAL THANE stamp
+   Overlays, buttons, Game Over / CHAL THANA stamp
    -------------------------------------------------------------------------- */
 
 [hidden] { display: none !important; }
